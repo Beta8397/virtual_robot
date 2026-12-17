@@ -5,6 +5,7 @@ import com.qualcomm.hardware.bosch.BNO055IMUImpl;
 import com.qualcomm.hardware.bosch.BNO055IMUNew;
 import com.qualcomm.hardware.digitalchickenlabs.OctoQuadImpl;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriverInternal;
+import com.qualcomm.hardware.rev.RevBlinkinLedDriver;
 import com.qualcomm.hardware.sparkfun.SparkFunOTOSInternal;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorExImpl;
@@ -46,6 +47,7 @@ public abstract class XDrivePhysicsBase extends VirtualBot {
     private VirtualRobotController.ColorSensorImpl colorSensor = null;
     private VirtualRobotController.DistanceSensorImpl[] distanceSensors = null;
     protected OctoQuadImpl octoQuad = null;
+    protected RevBlinkinLedDriver blinkin = null;
 
     private double wheelCircumference;
     protected double gearRatioWheel = 1.0;
@@ -88,6 +90,7 @@ public abstract class XDrivePhysicsBase extends VirtualBot {
         imu = hardwareMap.get(BNO055IMUImpl.class, "imu");
         imuNew = hardwareMap.get(BNO055IMUNew.class, "imu");
         colorSensor = (VirtualRobotController.ColorSensorImpl) hardwareMap.colorSensor.get("color_sensor");
+        blinkin = hardwareMap.get(RevBlinkinLedDriver.class, "blinkin");
 
         sparkFunOTOSInternal = hardwareMap.get(SparkFunOTOSInternal.class, "sensor_otos");
         goBildaPinpointDriverInternal = hardwareMap.get(GoBildaPinpointDriverInternal.class, "pinpoint");
@@ -142,6 +145,7 @@ public abstract class XDrivePhysicsBase extends VirtualBot {
         hardwareMap.put("sensor_otos", new SparkFunOTOSInternal());
         hardwareMap.put("pinpoint", new GoBildaPinpointDriverInternal());
         hardwareMap.put("octoquad", new OctoQuadImpl());
+        hardwareMap.put("blinkin", new RevBlinkinLedDriver());
     }
 
     public synchronized void updateStateAndSensors(double millis) {
@@ -306,6 +310,7 @@ public abstract class XDrivePhysicsBase extends VirtualBot {
     public void powerDownAndReset() {
         for (int i = 0; i < 4; i++) motors[i].stopAndReset();
         imu.close();
+        blinkin.resetDeviceConfigurationForOpMode();
         odo.update(
                 new Pose2D(DistanceUnit.METER, x/VirtualField.PIXELS_PER_METER, y/VirtualField.PIXELS_PER_METER, AngleUnit.RADIANS, headingRadians),
                 new Vel2D(DistanceUnit.METER, 0, 0, UnnormalizedAngleUnit.RADIANS, 0), new Vel2D(DistanceUnit.METER, 0, 0, UnnormalizedAngleUnit.RADIANS, 0)

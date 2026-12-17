@@ -5,6 +5,7 @@ import com.qualcomm.hardware.bosch.BNO055IMUImpl;
 import com.qualcomm.hardware.bosch.BNO055IMUNew;
 import com.qualcomm.hardware.digitalchickenlabs.OctoQuadImpl;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriverInternal;
+import com.qualcomm.hardware.rev.RevBlinkinLedDriver;
 import com.qualcomm.hardware.sparkfun.SparkFunOTOS;
 import com.qualcomm.hardware.sparkfun.SparkFunOTOSInternal;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
@@ -44,6 +45,7 @@ public abstract class MecanumPhysicsBase extends VirtualBot {
     private VirtualRobotController.ColorSensorImpl colorSensor = null;
     private VirtualRobotController.DistanceSensorImpl[] distanceSensors = null;
     protected OctoQuadImpl octoQuad = null;
+    protected RevBlinkinLedDriver blinkin = null;
 
     /*
      * Gear ratio for any external gears added in drive train. For now, this is just 1.0. Could easily
@@ -110,6 +112,8 @@ public abstract class MecanumPhysicsBase extends VirtualBot {
             octoQuad.setEncoder(i, motors[i]);
         }
 
+        blinkin = hardwareMap.get(RevBlinkinLedDriver.class, "blinkin");
+
         wheelCircumference = Math.PI * botWidth / 4.5;
         interWheelWidth = botWidth * 8.0 / 9.0;
         interWheelLength = botWidth * 7.0 / 9.0;
@@ -170,6 +174,7 @@ public abstract class MecanumPhysicsBase extends VirtualBot {
         hardwareMap.put("sensor_otos", new SparkFunOTOSInternal());
         hardwareMap.put("pinpoint", new GoBildaPinpointDriverInternal());
         hardwareMap.put("octoquad", new OctoQuadImpl());
+        hardwareMap.put("blinkin", new RevBlinkinLedDriver());
     }
 
     /**
@@ -352,6 +357,7 @@ public abstract class MecanumPhysicsBase extends VirtualBot {
     public void powerDownAndReset() {
         for (int i = 0; i < 4; i++) motors[i].stopAndReset();
         imu.close();
+        blinkin.resetDeviceConfigurationForOpMode();
         odo.update(
                 new Pose2D(DistanceUnit.METER, x/VirtualField.PIXELS_PER_METER, y/VirtualField.PIXELS_PER_METER, AngleUnit.RADIANS, headingRadians),
                 new Vel2D(DistanceUnit.METER, 0, 0, UnnormalizedAngleUnit.RADIANS, 0), new Vel2D(DistanceUnit.METER, 0, 0, UnnormalizedAngleUnit.RADIANS, 0)

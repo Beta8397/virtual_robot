@@ -4,6 +4,7 @@ import com.qualcomm.hardware.CommonOdometry;
 import com.qualcomm.hardware.bosch.BNO055IMUImpl;
 import com.qualcomm.hardware.bosch.BNO055IMUNew;
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriverInternal;
+import com.qualcomm.hardware.rev.RevBlinkinLedDriver;
 import com.qualcomm.robotcore.hardware.*;
 import com.qualcomm.robotcore.hardware.configuration.MotorType;
 import javafx.scene.input.MouseEvent;
@@ -39,6 +40,7 @@ public abstract class DynamicMecanumBase extends VirtualBot {
     private GoBildaPinpointDriverInternal goBildaPinpointDriverInternal = null;
     private VirtualRobotController.ColorSensorImpl colorSensor = null;
     private VirtualRobotController.DistanceSensorImpl[] distanceSensors = null;
+    protected RevBlinkinLedDriver blinkin = null;
 
     /*
      * Gear ratio for any external gears added in drive train. For now, this is just 1.0. Could easily
@@ -88,6 +90,7 @@ public abstract class DynamicMecanumBase extends VirtualBot {
         imu = hardwareMap.get(BNO055IMUImpl.class, "imu");
         imuNew = hardwareMap.get(BNO055IMUNew.class, "imu");
         colorSensor = (VirtualRobotController.ColorSensorImpl) hardwareMap.colorSensor.get("color_sensor");
+        blinkin = hardwareMap.get(RevBlinkinLedDriver.class, "blinkin");
 
         goBildaPinpointDriverInternal = hardwareMap.get(GoBildaPinpointDriverInternal.class, "pinpoint");
 
@@ -138,6 +141,7 @@ public abstract class DynamicMecanumBase extends VirtualBot {
         hardwareMap.put("imu", new BNO055IMUNew(this, 10));
         hardwareMap.put("color_sensor", controller.new ColorSensorImpl());
         hardwareMap.put("pinpoint", new GoBildaPinpointDriverInternal());
+        hardwareMap.put("blinkin", new RevBlinkinLedDriver());
     }
 
     /**
@@ -274,6 +278,7 @@ public abstract class DynamicMecanumBase extends VirtualBot {
     public void powerDownAndReset() {
         for (int i = 0; i < 4; i++) motors[i].stopAndReset();
         imu.close();
+        blinkin.resetDeviceConfigurationForOpMode();
         odo.update(
                 new Pose2D(DistanceUnit.METER, x/VirtualField.PIXELS_PER_METER, y/VirtualField.PIXELS_PER_METER, AngleUnit.RADIANS, headingRadians),
                 new Vel2D(DistanceUnit.METER, 0, 0, UnnormalizedAngleUnit.RADIANS, 0), new Vel2D(DistanceUnit.METER, 0, 0, UnnormalizedAngleUnit.RADIANS, 0)
