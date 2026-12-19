@@ -2,6 +2,7 @@ package virtual_robot.config;
 
 import com.qualcomm.robotcore.hardware.configuration.MotorType;
 import javafx.scene.image.Image;
+import javafx.scene.paint.Color;
 import virtual_robot.controller.Game;
 import virtual_robot.controller.VirtualBot;
 import virtual_robot.games.Decode;
@@ -23,7 +24,7 @@ public class Config {
     /**
      *  Width of the field, in pixels
      */
-    public static final double FIELD_WIDTH = 648;
+    public static final double FIELD_WIDTH = 504;
 
     /**
      * Whether to use "Virtual Gamepad" (true -> Virtual gamepad, false -> Real gamepad)
@@ -33,7 +34,7 @@ public class Config {
     /**
      * The image object for the field.
      */
-    public static final Image BACKGROUND = new Image("/virtual_robot/assets/biobuzz648.bmp");
+    public static final Image BACKGROUND = new Image("/virtual_robot/assets/biobuzz504.bmp");
 
     /**
      * If true, Virtual Gamepad joysticks and triggers will stay in the position where they were
@@ -66,4 +67,11 @@ public class Config {
      *  Default Robot Configuration
      */
     public static final Class<? extends VirtualBot> DEFAULT_BOT = MecanumBot.class;
+
+    public static final boolean SHOW_BLINKIN = true;
+
+    public static final Color BLINKIN_COLOR_1 = Color.web("#ff8a3d");
+
+    public static final Color BLINKIN_COLOR_2 = Color.web("#3ddc97");
+
 }

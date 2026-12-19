@@ -1,12 +1,18 @@
 package virtual_robot.robots.classes;
 
+import com.qualcomm.hardware.rev.RevBlinkinLedDriver;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorExImpl;
 import com.qualcomm.robotcore.hardware.ServoImpl;
 import com.qualcomm.robotcore.hardware.configuration.MotorType;
+import com.qualcomm.robotcore.util.ElapsedTime;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.scene.Group;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.paint.Color;
+import javafx.scene.paint.Paint;
+import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.Shape;
 import javafx.scene.transform.Translate;
@@ -14,6 +20,7 @@ import org.dyn4j.collision.CategoryFilter;
 import org.dyn4j.dynamics.Body;
 import org.dyn4j.geometry.Transform;
 import org.dyn4j.geometry.Vector2;
+import virtual_robot.config.Config;
 import virtual_robot.controller.BotConfig;
 import virtual_robot.controller.Filters;
 import virtual_robot.controller.VirtualField;
@@ -21,8 +28,10 @@ import virtual_robot.dyn4j.Dyn4jUtil;
 import virtual_robot.dyn4j.FixtureData;
 import virtual_robot.dyn4j.Slide;
 import virtual_robot.game_elements.classes.WobbleGoal;
+import virtual_robot.util.BlinkinLook;
 
 import java.util.HashMap;
+import java.util.List;
 
 /**
  * For internal use only. Represents a robot with four mecanum wheels, color sensor, four distance sensors,
@@ -66,6 +75,10 @@ public class MecDynamicBot extends DynamicMecanumBase {
     @FXML private Group rightFingerGroup;
     @FXML private Rectangle rightProximalPhalanx;
     @FXML private Rectangle rightDistalPhalanx;
+    @FXML private Group blinkinGroup;
+    private Shape[] leds = null;
+    private Color[] blinkinColors = null;
+    private ElapsedTime blinkinTimer = new ElapsedTime();
 
     /*
      * Transform objects that will be instantiated in the initialize() method, and will be used in the
@@ -140,6 +153,17 @@ public class MecDynamicBot extends DynamicMecanumBase {
 
         rightFingerTranslateTransform = new Translate(0, 0);
         rightFingerGroup.getTransforms().add(rightFingerTranslateTransform);
+
+        if (Config.SHOW_BLINKIN) {
+            leds = blinkinGroup.getChildren()
+                    .stream()
+                    .filter(Shape.class::isInstance)
+                    .map(Shape.class::cast)
+                    .toList()
+                    .toArray(Shape[]::new);
+        } else {
+            blinkinGroup.setVisible(false);
+        }
 
         /*
          * Create the dyn4j Body for the arm; it will have two BodyFixtures, one corresponding to the "arm" javafx ,
@@ -220,6 +244,16 @@ public class MecDynamicBot extends DynamicMecanumBase {
         leftFingerSlide.setPosition(fingerPos);
         rightFingerSlide.setPosition(-fingerPos);
 
+        /*
+         * Update the blinkin colors array. These will be applied to the UI in the updateDisplay
+         * method, since it is only called on the UI thread.
+         */
+        if (Config.SHOW_BLINKIN) {
+            RevBlinkinLedDriver.BlinkinPattern pattern = blinkin.getPattern();
+            blinkinColors = BlinkinLook.frame(pattern == null? RevBlinkinLedDriver.BlinkinPattern.BLACK : pattern,
+                    Config.BLINKIN_COLOR_1, Config.BLINKIN_COLOR_2, blinkinTimer.seconds(), leds.length);
+        }
+
     }
 
     /**
@@ -245,6 +279,13 @@ public class MecDynamicBot extends DynamicMecanumBase {
         if (Math.abs(fingerPos - leftFingerTranslateTransform.getX()) > 0.001) {
             leftFingerTranslateTransform.setX(fingerPos);
             rightFingerTranslateTransform.setX(-fingerPos);
+        }
+
+        // Set the colors on the blinkin
+        if (Config.SHOW_BLINKIN){
+            for (int i=0; i<leds.length; i++){
+                leds[i].setFill(blinkinColors[i]);
+            }
         }
 
 
@@ -305,6 +346,13 @@ public class MecDynamicBot extends DynamicMecanumBase {
     public void powerDownAndReset(){
         super.powerDownAndReset();
         armMotor.stopAndReset();
+        if (Config.SHOW_BLINKIN){
+            Platform.runLater(()->{
+                for (int i=0; i<leds.length; i++){
+                    leds[i].setFill(Color.BLACK);
+                }
+            });
+        }
     }
 
 }
