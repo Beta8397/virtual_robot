@@ -2,10 +2,6 @@
 
 <!--Markup file for the ArmBot robot graphics-->
 
-<?import java.lang.*?>
-<?import javafx.scene.*?>
-<?import javafx.scene.paint.*?>
-<?import javafx.scene.shape.*?>
 <?import javafx.scene.Group?>
 <?import javafx.scene.paint.RadialGradient?>
 <?import javafx.scene.paint.Stop?>
@@ -15,29 +11,56 @@
 <!--The root node is a Group object; this object has a stack of multiple children.  Tne
     fx:controller attribute indicates that ArmBot is the controller class-->
 
-<Group xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="virtual_robot.robots.classes.MecDynamicBot">
+<Group xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="virtual_robot.robots.classes.MecDynamicBot">
     <children>
 
         <!--The lowest child objecet is a yellow rectangle measuring 75x75-->
-        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="YELLOW" height="75.0" stroke="BLACK" strokeType="INSIDE" width="75.0" />
+        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="YELLOW" height="75.0" stroke="BLACK" strokeType="INSIDE"
+                   width="75.0"/>
+        <Group fx:id="blinkinGroup">
+            <children>
+                <Circle centerX="26.0" centerY="69.0" fill="#000000e3" radius="4.0" stroke="#606060"
+                        strokeType="INSIDE"/>
+                <Circle centerX="15.5" centerY="69.0" radius="4.0" stroke="#606060" strokeType="INSIDE"/>
+                <Circle centerX="15.5" centerY="58.5" radius="4.0" stroke="#606060" strokeType="INSIDE"/>
+                <Circle centerX="15.5" centerY="48.0" radius="4.0" stroke="#606060" strokeType="INSIDE"/>
+                <Circle centerX="5.0" centerY="48.0" radius="4.0" stroke="#606060" strokeType="INSIDE"/>
+                <Circle centerX="5.0" centerY="37.5" radius="4.0" stroke="#606060" strokeType="INSIDE"/>
+                <Circle centerX="5.0" centerY="27.0" radius="4.0" stroke="#606060" strokeType="INSIDE"/>
+                <Circle centerX="15.5" centerY="27.0" radius="4.0" stroke="#606060" strokeType="INSIDE"/>
+                <Circle centerX="26.0" centerY="27.0" radius="4.0" stroke="#606060" strokeType="INSIDE"/>
+                <Circle centerX="26.0" centerY="12.0" radius="4.0" stroke="#606060" strokeType="INSIDE"/>
+                <Circle centerX="37.5" centerY="12.0" radius="4.0" stroke="#606060" strokeType="INSIDE"/>
+                <Circle centerX="48.0" centerY="12.0" radius="4.0" stroke="#606060" strokeType="INSIDE"/>
+                <Circle centerX="48.0" centerY="27.0" radius="4.0" stroke="#606060" strokeType="INSIDE"/>
+                <Circle centerX="59.5" centerY="27.0" radius="4.0" stroke="#606060" strokeType="INSIDE"/>
+                <Circle centerX="70.0" centerY="27.0" radius="4.0" stroke="#606060" strokeType="INSIDE"/>
+                <Circle centerX="70.0" centerY="37.5" radius="4.0" stroke="#606060" strokeType="INSIDE"/>
+                <Circle centerX="70.0" centerY="48.0" radius="4.0" stroke="#606060" strokeType="INSIDE"/>
+                <Circle centerX="59.5" centerY="48.0" radius="4.0" stroke="#606060" strokeType="INSIDE"/>
+                <Circle centerX="59.5" centerY="58.5" radius="4.0" stroke="#606060" strokeType="INSIDE"/>
+                <Circle centerX="59.5" centerY="69.0" radius="4.0" stroke="#606060" strokeType="INSIDE"/>
+                <Circle centerX="49.0" centerY="69.0" radius="4.0" stroke="#606060" strokeType="INSIDE"/>
+            </children>
+        </Group>
 
         <!--Left back wheel-->
-        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="BLUE" height="20.0" stroke="BLACK" strokeType="INSIDE" width="10.0" y="55.0" />
+        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="BLUE" height="20.0" stroke="BLACK" strokeType="INSIDE"
+                   width="10.0" y="55.0"/>
 
         <!--Left front wheel-->
-        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="BLUE" height="20.0" stroke="BLACK" strokeType="INSIDE" width="10.0" />
+        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="BLUE" height="20.0" stroke="BLACK" strokeType="INSIDE"
+                   width="10.0"/>
 
         <!--Right front wheel-->
-        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="BLUE" height="20.0" stroke="BLACK" strokeType="INSIDE" width="10.0" x="65.0" />
+        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="BLUE" height="20.0" stroke="BLACK" strokeType="INSIDE"
+                   width="10.0" x="65.0"/>
 
         <!--Right back wheel-->
         <Rectangle arcHeight="5.0" arcWidth="5.0" fill="BLUE" height="20.0" stroke="BLACK" strokeType="INSIDE" width="10.0" x="65.0" y="55.0" />
 
-        <!--Green square indicating the front center of the robot-->
-        <Rectangle arcHeight="5.0" fill="LIME" height="10.0" stroke="BLACK" strokeType="INSIDE" width="10.0" x="32.5" />
-
         <!--The color sensor-->
-        <Circle centerX="37.0" centerY="37.0" radius="10.0" strokeType="INSIDE" strokeWidth="0.0">
+        <Circle centerX="37.0" centerY="37.0" radius="8.0" strokeType="INSIDE" strokeWidth="0.0">
             <fill>
                 <RadialGradient centerX="0.4722222222222222" centerY="0.4666666666666667" radius="0.6046511627906976">
                     <stops>

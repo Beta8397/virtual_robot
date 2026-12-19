@@ -1,15 +1,23 @@
 package virtual_robot.robots.classes;
 
 import com.qualcomm.hardware.bosch.BNO055IMUImpl;
+import com.qualcomm.hardware.rev.RevBlinkinLedDriver;
 import com.qualcomm.robotcore.hardware.*;
 import com.qualcomm.robotcore.hardware.configuration.MotorType;
+import com.qualcomm.robotcore.util.ElapsedTime;
+import javafx.application.Platform;
 import javafx.fxml.FXML;
+import javafx.scene.Group;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.shape.Shape;
 import javafx.scene.transform.Rotate;
+import virtual_robot.config.Config;
 import virtual_robot.controller.BotConfig;
 import virtual_robot.controller.VirtualBot;
 import virtual_robot.controller.VirtualRobotController;
 import virtual_robot.util.AngleUtils;
+import virtual_robot.util.BlinkinLook;
 
 /**
  * For internal use only. Represents a robot with four mecanum wheels, color sensor, four distance sensors,
@@ -30,6 +38,11 @@ public class MecanumBot extends MecanumPhysicsBase {
 
     // backServoArm is instantiated during loading via a fx:id property.
     @FXML Rectangle backServoArm;
+
+    @FXML private Group blinkinGroup;
+    private Shape[] leds = null;
+    private Color[] blinkinColors = null;
+    private ElapsedTime blinkinTimer = new ElapsedTime();
 
     //Dimensions in inches for encoder wheels.
     //Right and left encoder wheels are oriented parallel to robot-Y axis (i.e., fwd-reverse)
@@ -71,6 +84,17 @@ public class MecanumBot extends MecanumPhysicsBase {
 
         hardwareMap.setActive(false);
         backServoArm.getTransforms().add(new Rotate(0, 37.5, 67.5));
+
+        if (Config.SHOW_BLINKIN) {
+            leds = blinkinGroup.getChildren()
+                    .stream()
+                    .filter(Shape.class::isInstance)
+                    .map(Shape.class::cast)
+                    .toList()
+                    .toArray(Shape[]::new);
+        } else {
+            blinkinGroup.setVisible(false);
+        }
     }
 
     protected void createHardwareMap(){
@@ -115,11 +139,29 @@ public class MecanumBot extends MecanumPhysicsBase {
         leftEncoder.update(leftEncoderRadians, millis);
         xEncoder.update(xEncoderRadians, millis);
 
+
+        /*
+         * Update the blinkin colors array. These will be applied to the UI in the updateDisplay
+         * method, since it is only called on the UI thread.
+         */
+        if (Config.SHOW_BLINKIN) {
+            RevBlinkinLedDriver.BlinkinPattern pattern = blinkin.getPattern();
+            blinkinColors = BlinkinLook.frame(pattern == null? RevBlinkinLedDriver.BlinkinPattern.BLACK : pattern,
+                    Config.BLINKIN_COLOR_1, Config.BLINKIN_COLOR_2, blinkinTimer.seconds(), leds.length);
+        }
+
     }
 
     public synchronized void updateDisplay(){
         super.updateDisplay();
         ((Rotate)backServoArm.getTransforms().get(0)).setAngle(-180.0 * servo.getInternalPosition());
+
+        // Set the colors on the blinkin
+        if (Config.SHOW_BLINKIN){
+            for (int i=0; i<leds.length; i++){
+                leds[i].setFill(blinkinColors[i]);
+            }
+        }
     }
 
     public void powerDownAndReset(){
@@ -127,6 +169,14 @@ public class MecanumBot extends MecanumPhysicsBase {
         rightEncoder.stopAndReset();
         leftEncoder.stopAndReset();
         xEncoder.stopAndReset();
+
+        if (Config.SHOW_BLINKIN){
+            Platform.runLater(()->{
+                for (int i=0; i<leds.length; i++){
+                    leds[i].setFill(Color.BLACK);
+                }
+            });
+        }
     }
 
 

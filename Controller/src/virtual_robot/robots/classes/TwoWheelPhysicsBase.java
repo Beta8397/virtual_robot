@@ -2,6 +2,7 @@ package virtual_robot.robots.classes;
 
 import com.qualcomm.hardware.bosch.BNO055IMUImpl;
 import com.qualcomm.hardware.bosch.BNO055IMUNew;
+import com.qualcomm.hardware.rev.RevBlinkinLedDriver;
 import com.qualcomm.robotcore.hardware.*;
 import com.qualcomm.robotcore.hardware.configuration.MotorType;
 import javafx.scene.transform.Rotate;
@@ -29,6 +30,7 @@ public class TwoWheelPhysicsBase extends VirtualBot {
     private BNO055IMUNew imuNew = null;
     private VirtualRobotController.ColorSensorImpl colorSensor = null;
     private VirtualRobotController.DistanceSensorImpl[] distanceSensors = null;
+    protected RevBlinkinLedDriver blinkin;
 
     private double wheelCircumference;
     private double interWheelDistance;
@@ -55,6 +57,7 @@ public class TwoWheelPhysicsBase extends VirtualBot {
         imu = hardwareMap.get(BNO055IMUImpl.class, "imu");
         imuNew = hardwareMap.get(BNO055IMUNew.class, "imu");
         colorSensor = (VirtualRobotController.ColorSensorImpl)hardwareMap.colorSensor.get("color_sensor");
+        blinkin = hardwareMap.get(RevBlinkinLedDriver.class, "blinkin");
         wheelCircumference = Math.PI * botWidth / 4.5;
         interWheelDistance = botWidth * 8.0 / 9.0;
         hardwareMap.setActive(false);
@@ -73,6 +76,7 @@ public class TwoWheelPhysicsBase extends VirtualBot {
         hardwareMap.put("imu", new BNO055IMUImpl(this, 10));
         hardwareMap.put("imu", new BNO055IMUNew(this, 10));
         hardwareMap.put("color_sensor", controller.new ColorSensorImpl());
+        hardwareMap.put("blinkin", new RevBlinkinLedDriver());
     }
 
     public synchronized void updateStateAndSensors(double millis){
@@ -189,6 +193,7 @@ public class TwoWheelPhysicsBase extends VirtualBot {
         leftMotor.stopAndReset();
         rightMotor.stopAndReset();
         imu.close();
+        blinkin.resetDeviceConfigurationForOpMode();
         chassisBody.setAngularVelocity(0);
         chassisBody.setLinearVelocity(0,0);
     }

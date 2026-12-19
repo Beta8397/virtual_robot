@@ -1,5 +1,13 @@
 # A 2D simulator to help beginning Java programmers learn to program for FTC Robotics.
 
+NEW: Support added for the Rev Blinkin LED driver, thanks to contributions from FTC team 14169 BC4HSTEM Partytime ^s! 
+(check out their amazing [virtual-robot-party-time-lab](https://github.com/BC4HSTEM/virtual-robot-partytime-lab) 
+project). The MecanumBot, MecDynamicBot, and XDriveBot robot configurations now have arrays of leds. The TwoWheelBot 
+configuration doesn't have the leds, but it does have the driver, so it is compatible with code that uses the Blinkin. By 
+default, the leds (on bots that have them) will be shown. To hide them, there is a setting (SHOW_BLINKIN) in the 
+Config.java file that can be changed from true to false. Color1 and Color2 for the Blinkin can also be set in the 
+Config.java file.
+
 Now supports RoadRunner v1.0.1 AND PedroPathing v3 (including Ivy), with facsimiles 
 of the quickstart teamcode provided for each. **For both Pedropathing and Roadrunner, 
 it is strongly recommended to use virtual_robot's MecDynamic robot configuration.** This is 
