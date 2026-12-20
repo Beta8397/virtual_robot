@@ -6,6 +6,7 @@ import com.pedropathing.follower.FollowerLog;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import org.firstinspires.ftc.teamcode.pedropathing.tuning.Constants;
@@ -14,6 +15,7 @@ import java.util.function.Function;
 
 import static com.pedropathing.api.Paths.curve;
 
+@Disabled
 @Autonomous(group = "PedroTests")
 public class TestsCurve extends LinearOpMode {
     double distance = 48;

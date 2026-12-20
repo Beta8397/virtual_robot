@@ -319,6 +319,10 @@ public abstract class XDrivePhysicsBase extends VirtualBot {
         goBildaPinpointDriverInternal.update();
         chassisBody.setAngularVelocity(0);
         chassisBody.setLinearVelocity(0,0);
+        chassisBody.clearForce();
+        chassisBody.clearTorque();
+        chassisBody.clearAccumulatedForce();
+        chassisBody.clearAccumulatedTorque();
     }
 
     /**
@@ -356,6 +360,10 @@ public abstract class XDrivePhysicsBase extends VirtualBot {
         sparkFunOTOSInternal.update();
         goBildaPinpointDriverInternal.internalUpdate(false, false);
         goBildaPinpointDriverInternal.resetEncoders();
+        chassisBody.clearForce();
+        chassisBody.clearTorque();
+        chassisBody.clearAccumulatedTorque();
+        chassisBody.clearAccumulatedForce();
     }
 
 }

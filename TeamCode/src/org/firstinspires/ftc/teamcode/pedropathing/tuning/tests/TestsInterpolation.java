@@ -6,11 +6,13 @@ import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.pedropathing.paths.interpolator.Interpolator;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import org.firstinspires.ftc.teamcode.pedropathing.tuning.Constants;
 
 import static com.pedropathing.api.Paths.curve;
 
+@Disabled
 @Autonomous(group = "PedroTests")
 public class TestsInterpolation extends LinearOpMode {
     double distance = 48;

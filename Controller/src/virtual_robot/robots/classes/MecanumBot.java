@@ -157,7 +157,7 @@ public class MecanumBot extends MecanumPhysicsBase {
         ((Rotate)backServoArm.getTransforms().get(0)).setAngle(-180.0 * servo.getInternalPosition());
 
         // Set the colors on the blinkin
-        if (Config.SHOW_BLINKIN){
+        if (Config.SHOW_BLINKIN && blinkinColors != null && blinkinColors.length == leds.length){
             for (int i=0; i<leds.length; i++){
                 leds[i].setFill(blinkinColors[i]);
             }
@@ -169,6 +169,7 @@ public class MecanumBot extends MecanumPhysicsBase {
         rightEncoder.stopAndReset();
         leftEncoder.stopAndReset();
         xEncoder.stopAndReset();
+        blinkinColors = null;
 
         if (Config.SHOW_BLINKIN){
             Platform.runLater(()->{
@@ -177,6 +178,7 @@ public class MecanumBot extends MecanumPhysicsBase {
                 }
             });
         }
+
     }
 
 
