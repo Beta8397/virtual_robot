@@ -218,6 +218,8 @@ public abstract class VirtualBot {
             chassisBody.setTransform(t);
             chassisBody.setLinearVelocity(0, 0);
             chassisBody.setAngularVelocity(0);
+            chassisBody.clearForce();
+            chassisBody.clearTorque();
             chassisBody.clearAccumulatedForce();
             chassisBody.clearAccumulatedTorque();
         }

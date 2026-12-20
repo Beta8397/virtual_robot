@@ -162,7 +162,7 @@ public class XDriveBot extends XDrivePhysicsBase {
 
 
         // Set the colors on the blinkin
-        if (Config.SHOW_BLINKIN){
+        if (Config.SHOW_BLINKIN && blinkinColors != null && blinkinColors.length == leds.length){
             for (int i=0; i<leds.length; i++){
                 leds[i].setFill(blinkinColors[i]);
             }
@@ -171,6 +171,7 @@ public class XDriveBot extends XDrivePhysicsBase {
 
     public void powerDownAndReset(){
         super.powerDownAndReset();
+        blinkinColors = null;
 
         if (Config.SHOW_BLINKIN){
             Platform.runLater(()->{

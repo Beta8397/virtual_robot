@@ -282,7 +282,7 @@ public class MecDynamicBot extends DynamicMecanumBase {
         }
 
         // Set the colors on the blinkin
-        if (Config.SHOW_BLINKIN){
+        if (Config.SHOW_BLINKIN && blinkinColors != null && blinkinColors.length == leds.length){
             for (int i=0; i<leds.length; i++){
                 leds[i].setFill(blinkinColors[i]);
             }
@@ -325,16 +325,22 @@ public class MecDynamicBot extends DynamicMecanumBase {
         armBody.setTransform(tArm);
         armBody.setLinearVelocity(0,0);
         armBody.setAngularVelocity(0);
+        armBody.clearForce();
+        armBody.clearTorque();
         armBody.clearAccumulatedForce();
         armBody.clearAccumulatedTorque();
         leftFingerBody.setTransform(tLeftFinger);
         leftFingerBody.setLinearVelocity(0,0);
         leftFingerBody.setAngularVelocity(0);
+        leftFingerBody.clearForce();
+        leftFingerBody.clearTorque();
         leftFingerBody.clearAccumulatedTorque();
         leftFingerBody.clearAccumulatedForce();;
         rightFingerBody.setTransform(tRightFinger);
         rightFingerBody.setLinearVelocity(0,0);
         rightFingerBody.setAngularVelocity(0);
+        rightFingerBody.clearForce();
+        rightFingerBody.clearTorque();
         rightFingerBody.clearAccumulatedForce();
         rightFingerBody.clearAccumulatedTorque();
 
@@ -346,6 +352,27 @@ public class MecDynamicBot extends DynamicMecanumBase {
     public void powerDownAndReset(){
         super.powerDownAndReset();
         armMotor.stopAndReset();
+        blinkinColors = null;
+
+        armBody.setLinearVelocity(0,0);
+        armBody.setAngularVelocity(0);
+        armBody.clearForce();
+        armBody.clearTorque();
+        armBody.clearAccumulatedForce();
+        armBody.clearAccumulatedTorque();
+        leftFingerBody.setLinearVelocity(0,0);
+        leftFingerBody.setAngularVelocity(0);
+        leftFingerBody.clearForce();
+        leftFingerBody.clearTorque();
+        leftFingerBody.clearAccumulatedTorque();
+        leftFingerBody.clearAccumulatedForce();
+        rightFingerBody.setLinearVelocity(0,0);
+        rightFingerBody.setAngularVelocity(0);
+        rightFingerBody.clearForce();
+        rightFingerBody.clearTorque();
+        rightFingerBody.clearAccumulatedForce();
+        rightFingerBody.clearAccumulatedTorque();
+
         if (Config.SHOW_BLINKIN){
             Platform.runLater(()->{
                 for (int i=0; i<leds.length; i++){

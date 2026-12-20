@@ -4,10 +4,12 @@ import com.pedropathing.follower.Follower;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
+import com.qualcomm.robotcore.eventloop.opmode.Disabled;
 import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
 import org.firstinspires.ftc.teamcode.pedropathing.tuning.Constants;
 import static com.pedropathing.api.Paths.line;
 
+@Disabled
 @Autonomous(group = "PedroTests")
 public class TestsLine extends LinearOpMode {
     double distance = 48;

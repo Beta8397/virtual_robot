@@ -286,6 +286,10 @@ public abstract class DynamicMecanumBase extends VirtualBot {
         goBildaPinpointDriverInternal.update();
         chassisBody.setAngularVelocity(0);
         chassisBody.setLinearVelocity(0,0);
+        chassisBody.clearForce();
+        chassisBody.clearTorque();
+        chassisBody.clearAccumulatedForce();
+        chassisBody.clearAccumulatedTorque();
     }
 
     /**

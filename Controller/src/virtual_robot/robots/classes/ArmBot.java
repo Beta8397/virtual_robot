@@ -286,16 +286,22 @@ public class ArmBot extends MecanumPhysicsBase {
         armBody.setTransform(tArm);
         armBody.setLinearVelocity(0,0);
         armBody.setAngularVelocity(0);
+        armBody.clearForce();
+        armBody.clearTorque();
         armBody.clearAccumulatedForce();
         armBody.clearAccumulatedTorque();
         leftFingerBody.setTransform(tLeftFinger);
         leftFingerBody.setLinearVelocity(0,0);
         leftFingerBody.setAngularVelocity(0);
+        leftFingerBody.clearTorque();
+        leftFingerBody.clearForce();
         leftFingerBody.clearAccumulatedTorque();
         leftFingerBody.clearAccumulatedForce();;
         rightFingerBody.setTransform(tRightFinger);
         rightFingerBody.setLinearVelocity(0,0);
         rightFingerBody.setAngularVelocity(0);
+        rightFingerBody.clearForce();
+        rightFingerBody.clearTorque();
         rightFingerBody.clearAccumulatedForce();
         rightFingerBody.clearAccumulatedTorque();
 
@@ -307,6 +313,25 @@ public class ArmBot extends MecanumPhysicsBase {
     public void powerDownAndReset(){
         super.powerDownAndReset();
         armMotor.stopAndReset();
+
+        armBody.setLinearVelocity(0,0);
+        armBody.setAngularVelocity(0);
+        armBody.clearForce();
+        armBody.clearTorque();
+        armBody.clearAccumulatedForce();
+        armBody.clearAccumulatedTorque();
+        leftFingerBody.setLinearVelocity(0,0);
+        leftFingerBody.setAngularVelocity(0);
+        leftFingerBody.clearTorque();
+        leftFingerBody.clearForce();
+        leftFingerBody.clearAccumulatedTorque();
+        leftFingerBody.clearAccumulatedForce();
+        rightFingerBody.setLinearVelocity(0,0);
+        rightFingerBody.setAngularVelocity(0);
+        rightFingerBody.clearForce();
+        rightFingerBody.clearTorque();
+        rightFingerBody.clearAccumulatedForce();
+        rightFingerBody.clearAccumulatedTorque();
     }
 
 }
